@@ -1,14 +1,13 @@
 // Seite und Twitch. Geschrieben wird nur auf einen Klick oder Tastendruck des Zuschauers.
-import { authUrl, command, isFree, readLogin, unrepeated } from './logik.js';
+import * as login from './anmeldung.js';
+import { VERSION, command, isFree, unrepeated } from './logik.js';
 
-const CLIENT_ID = 'o6xuqe3ilgx5sdiiscv1ja3h7lwef1';      // oeffentlich, kein Geheimnis
 const CHANNEL = '4wobi';
-const AUTH = 'https://id.twitch.tv/oauth2', API = 'https://api.twitch.tv/helix';
-const redirect = location.origin + location.pathname;
+const API = 'https://api.twitch.tv/helix';
 
 const $ = (selector) => document.querySelector(selector);
 const controls = document.querySelectorAll('[data-key], [data-ask]');
-let token = null, user = null, channelId = null, last = '', sentAt, sending = false;
+let user = null, channelId = null, last = '', sentAt, sending = false, waiting = false;
 
 function show(text, lamp = '') { $('#status').textContent = text; $('#lamp').className = lamp; }
 
@@ -17,30 +16,44 @@ function signedIn(yes) {
   $('#account').textContent = yes ? 'Sign out' : 'Sign in with Twitch';
 }
 
-function signOut(message = 'Sign in to play.') {
-  localStorage.removeItem('token'); token = user = null;
-  signedIn(false); show(message);
+function signedOut(message = 'Sign in to play.') {
+  user = null; signedIn(false); show(message);
 }
 
-async function api(path, options = {}) {
-  const answer = await fetch(`${API}/${path}`, { ...options, headers: { Authorization: `Bearer ${token}`, 'Client-Id': CLIENT_ID, 'Content-Type': 'application/json' } });
+async function api(path, options = {}, retry = true) {
+  const answer = await fetch(`${API}/${path}`, { ...options, headers: { Authorization: `Bearer ${login.accessToken()}`, 'Client-Id': login.CLIENT_ID, 'Content-Type': 'application/json' } });
+  if (answer.status === 401) {
+    if (retry && await login.renew()) return api(path, options, false);
+    login.forget(); signedOut('Your sign-in has expired. Sign in again.');
+  }
   const body = await answer.json();
-  if (answer.status === 401) signOut('Your sign-in has expired. Sign in again.');
   if (!answer.ok) throw new Error(body.message);
   return body.data;
 }
 
-async function signIn() {
-  const given = readLogin(location.hash, sessionStorage.getItem('state'));
-  if (location.hash) history.replaceState(null, '', redirect);      // das Token soll nicht in der Adresszeile bleiben
-  if (given) localStorage.setItem('token', given);
-  token = localStorage.getItem('token');
-  if (!token) return signedIn(false);
-  const check = await fetch(`${AUTH}/validate`, { headers: { Authorization: `OAuth ${token}` } });
-  if (!check.ok) return signOut('Your sign-in has expired. Sign in again.');
-  user = await check.json();
+async function start() {
+  user = await login.whoAmI();
+  if (!user && await login.renew()) user = await login.whoAmI();
+  if (!user) return signedOut();
   channelId = (await api(`users?login=${CHANNEL}`))[0].id;
   signedIn(true); show(`Ready, signed in as ${user.login}.`, 'ready');
+}
+
+function askForApproval(url, code) {
+  $('#approve').href = url; $('#code').textContent = code; $('#device').hidden = false;
+  show('Waiting for your approval on Twitch ...', 'busy');
+}
+
+async function connect() {
+  waiting = true; $('#account').disabled = true;
+  try {
+    await login.signIn(askForApproval);
+    await start();
+  } catch (error) {
+    signedOut(`Sign-in failed: ${error.message}`);
+  } finally {
+    waiting = false; $('#account').disabled = false; $('#device').hidden = true;
+  }
 }
 
 async function send(text, isCommand) {
@@ -72,13 +85,10 @@ addEventListener('keydown', (event) => {
 });
 
 $('#account').addEventListener('click', () => {
-  if (user) {
-    fetch(`${AUTH}/revoke`, { method: 'POST', body: new URLSearchParams({ client_id: CLIENT_ID, token }) });
-    return signOut();
-  }
-  const state = crypto.randomUUID();
-  sessionStorage.setItem('state', state); location.assign(authUrl(CLIENT_ID, redirect, state));
+  if (user) { login.signOut(); return signedOut(); }
+  if (!waiting) connect();
 });
 
+$('#version').textContent = `v${VERSION}`;
 signedIn(false);
-signIn().catch((error) => show(`Twitch is not reachable: ${error.message}`, 'failed'));
+start().catch((error) => show(`Twitch is not reachable: ${error.message}`, 'failed'));

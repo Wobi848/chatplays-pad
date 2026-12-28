@@ -17,10 +17,11 @@
 
     <section class="pad" aria-label="Game pad">
       <div class="cross">
-        <button data-key="up" aria-label="Up"><img src="keys/up.svg" alt=""></button>
-        <button data-key="left" aria-label="Left"><img src="keys/left.svg" alt=""></button>
-        <button data-key="down" aria-label="Down"><img src="keys/down.svg" alt=""></button>
-        <button data-key="right" aria-label="Right"><img src="keys/right.svg" alt=""></button>
+        <span class="hub" aria-hidden="true"></span>
+        <button data-key="up" aria-label="Up"></button>
+        <button data-key="left" aria-label="Left"></button>
+        <button data-key="down" aria-label="Down"></button>
+        <button data-key="right" aria-label="Right"></button>
       </div>
       <div class="letters">
         <button data-key="b" aria-label="B: back"><img src="keys/b.svg" alt=""></button>
@@ -45,8 +46,13 @@
       <button data-ask="!help">!help</button>
     </section>
 
+    <p id="device" class="device" hidden>
+      <a id="approve" target="_blank" rel="noopener">Approve on Twitch</a>
+      <span>Code: <b id="code"></b></span>
+    </p>
+
     <button id="account" class="account">Sign in with Twitch</button>
-    <footer>Your sign-in stays in this browser. The page can only write chat messages, and only when you press a button. Arrow keys, A and B work too. Buttons by Kenney (CC0).</footer>
+    <footer>Your sign-in stays in this browser. The page can only write chat messages, and only when you press a button. Arrow keys, A and B work too. <span id="version"></span></footer>
   </main>
   <script type="module" src="app.js"></script>
 </body>
