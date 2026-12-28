@@ -29,10 +29,16 @@ button:focus-visible, input:focus-visible + span { outline: 3px solid var(--sun)
 #lamp.ready { background: #3ddc84; } #lamp.busy { background: #ffc83d; } #lamp.failed { background: #ff5a5f; }
 .ask { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .ask button { padding: 8px 14px; border: 2px solid var(--lilac); border-radius: 999px; }
 .device { display: grid; gap: 8px; justify-items: center; } .device[hidden] { display: none; } .device a { padding: 10px 18px; border-radius: 14px; background: var(--sun); color: var(--night); } .device b { letter-spacing: 2px; }
-.mini-button { padding: 8px 18px; border: 3px solid var(--sun); border-radius: 14px; } .mini-button[hidden] { display: none; }
+.mini-button { display: flex; gap: 10px; align-items: center; padding: 8px 18px; border: 3px solid var(--sun); border-radius: 14px; } .mini-button[hidden] { display: none; }
+.mini-button svg { width: 30px; height: 24px; fill: none; stroke: var(--sun); stroke-width: 2.5; } .mini-button .float { fill: var(--sun); stroke: var(--night); stroke-width: 1.5; }
 .account:disabled { opacity: .35; }
 .account { padding: 12px 22px; border-radius: 14px; background: #9146ff; }
 footer { color: var(--lilac); font-size: 14px; }
 .mini { padding: 8px; font-size: 14px; } .mini #player { gap: 8px; text-align: center; } .mini .pad { padding: 8px 12px; border-width: 3px; } .mini .cross { --arm: 40px; } .mini .letters button { width: 46px; height: 46px; } .mini .steps span { width: 32px; height: 32px; }
 @media (max-width: 420px) { .pad { padding: 12px 8px; } .letters button { width: 54px; height: 54px; } .cross { --arm: 54px; } }
 @media (prefers-reduced-motion: no-preference) { .letters button { transition: transform .08s; } }
+@media (prefers-reduced-motion: no-preference) {
+  .mini-button:not(.seen) { animation: pulse 1.6s ease-out infinite; } .mini-button:not(.seen) .float { animation: float-out 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 196, 72, .8); } 70%, 100% { box-shadow: 0 0 0 16px rgba(255, 196, 72, 0); } }
+  @keyframes float-out { 0%, 100% { translate: -5px 5px; } 45%, 75% { translate: 0 0; } }
+}

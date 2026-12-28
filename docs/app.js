@@ -103,7 +103,10 @@ async function openMini() {
 }
 
 if ('documentPictureInPicture' in window) $('#mini').hidden = false;
-$('#mini').addEventListener('click', () => openMini().catch((error) => show(`Mini pad failed: ${error.message}`, 'failed')));
+// Der Knopf wirbt nur, bis man das Fenster einmal ausprobiert hat
+const settle = () => $('#mini').classList.add('seen');
+if (localStorage.getItem('mini')) settle();
+$('#mini').addEventListener('click', () => { localStorage.setItem('mini', 'seen'); settle(); openMini().catch((error) => show(`Mini pad failed: ${error.message}`, 'failed')); });
 
 $('#account').addEventListener('click', () => {
   if (user) { login.signOut(); return signedOut(); }
