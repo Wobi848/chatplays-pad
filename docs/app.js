@@ -6,10 +6,12 @@ const CHANNEL = '4wobi';
 const API = 'https://api.twitch.tv/helix';
 
 const $ = (selector) => document.querySelector(selector);
+// Einmal nachschlagen: im Mini-Fenster liegen diese Teile nicht mehr im Dokument der Seite
+const player = $('#player'), status = $('#status'), lamp = $('#lamp');
 const controls = document.querySelectorAll('[data-key], [data-ask]');
 let user = null, channelId = null, last = '', sentAt, sending = false, waiting = false;
 
-function show(text, lamp = '') { $('#status').textContent = text; $('#lamp').className = lamp; }
+function show(text, color = '') { status.textContent = text; lamp.className = color; }
 
 function signedIn(yes) {
   controls.forEach((button) => { button.disabled = !yes; });
@@ -72,17 +74,36 @@ async function send(text, isCommand) {
   }
 }
 
-function press(key) { send(command(key, Number($('[name="steps"]:checked').value)), true); }
+function press(key) { send(command(key, Number(player.querySelector('[name="steps"]:checked').value)), true); }
 
 document.querySelectorAll('[data-key]').forEach((button) => button.addEventListener('click', () => press(button.dataset.key)));
 document.querySelectorAll('[data-ask]').forEach((button) => button.addEventListener('click', () => send(button.dataset.ask, false)));
 
 const KEYBOARD = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', a: 'a', b: 'b' };
-addEventListener('keydown', (event) => {
+function onKey(event) {
   const key = KEYBOARD[event.key];
   if (!key || event.repeat || event.ctrlKey || event.metaKey || event.altKey || !user) return;      // Halten sendet nur einmal
   event.preventDefault(); press(key);
-});
+}
+addEventListener('keydown', onKey);
+
+// Die Tasten ziehen in ein Fenster um, das ueber anderen Seiten schwebt, und beim Schliessen zurueck
+async function openMini() {
+  const mini = await documentPictureInPicture.requestWindow({ width: 340, height: 300 });
+  const style = mini.document.createElement('link');
+  style.rel = 'stylesheet'; style.href = new URL('style.css', location.href).href;
+  mini.document.head.append(style);
+  mini.document.title = 'Chat plays';
+  mini.document.body.className = 'mini';
+  const home = document.createComment('player');
+  player.replaceWith(home);
+  mini.document.body.append(player);
+  mini.addEventListener('keydown', onKey);
+  mini.addEventListener('pagehide', () => home.replaceWith(player));
+}
+
+if ('documentPictureInPicture' in window) $('#mini').hidden = false;
+$('#mini').addEventListener('click', () => openMini().catch((error) => show(`Mini pad failed: ${error.message}`, 'failed')));
 
 $('#account').addEventListener('click', () => {
   if (user) { login.signOut(); return signedOut(); }

@@ -2,7 +2,7 @@
 
 Webseite mit Tasten fuer "Chat plays Tuxemon" auf <https://www.twitch.tv/4wobi>: <https://wobi848.github.io/chatplays-pad/>
 
-Zuschauer melden sich mit Twitch an und schreiben per Knopf `up`, `down`, `left`, `right`, `a`, `b` in den Chat, unter ihrem eigenen Namen. Gesendet wird nur auf Klick oder Tastendruck.
+Zuschauer melden sich mit Twitch an und schreiben per Knopf `up`, `down`, `left`, `right`, `a`, `b` in den Chat, unter ihrem eigenen Namen. Gesendet wird nur auf Klick oder Tastendruck. "Open mini pad" legt die Tasten in ein Fenster, das ueber anderen Seiten schwebt (Document Picture-in-Picture: Firefox ab 151, Chrome, Edge; sonst ist der Knopf nicht da).
 
 ## Datenschutz
 

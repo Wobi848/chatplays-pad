@@ -1,6 +1,6 @@
 // Reine Logik ohne Seite und Netz. Die Befehlswoerter muessen zu befehle.py in chatplays passen.
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 export const GAP_MS = 1500;      // Twitch laesst gewoehnliche Zuschauer 20 Nachrichten in 30 s schreiben
 const DIRECTIONS = ['up', 'down', 'left', 'right'];
 

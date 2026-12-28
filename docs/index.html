@@ -15,28 +15,32 @@
       <p>Press a button and it is written into the chat of <a href="https://www.twitch.tv/4wobi" target="_blank" rel="noopener">twitch.tv/4wobi</a> under your name.</p>
     </header>
 
-    <section class="pad" aria-label="Game pad">
-      <div class="cross">
-        <span class="hub" aria-hidden="true"></span>
-        <button data-key="up" aria-label="Up"></button>
-        <button data-key="left" aria-label="Left"></button>
-        <button data-key="down" aria-label="Down"></button>
-        <button data-key="right" aria-label="Right"></button>
-      </div>
-      <div class="letters">
-        <button data-key="b" aria-label="B: back"><img src="keys/b.svg" alt=""></button>
-        <button data-key="a" aria-label="A: OK"><img src="keys/a.svg" alt=""></button>
-      </div>
-    </section>
+    <div id="player">
+      <section class="pad" aria-label="Game pad">
+        <div class="cross">
+          <span class="hub" aria-hidden="true"></span>
+          <button data-key="up" aria-label="Up"></button>
+          <button data-key="left" aria-label="Left"></button>
+          <button data-key="down" aria-label="Down"></button>
+          <button data-key="right" aria-label="Right"></button>
+        </div>
+        <div class="letters">
+          <button data-key="b" aria-label="B: back"><img src="keys/b.svg" alt=""></button>
+          <button data-key="a" aria-label="A: OK"><img src="keys/a.svg" alt=""></button>
+        </div>
+      </section>
 
-    <fieldset class="steps">
-      <legend>Steps</legend>
-      <label><input type="radio" name="steps" value="1" checked><span>1</span></label>
-      <label><input type="radio" name="steps" value="2"><span>2</span></label>
-      <label><input type="radio" name="steps" value="3"><span>3</span></label>
-    </fieldset>
+      <fieldset class="steps">
+        <legend>Steps</legend>
+        <label><input type="radio" name="steps" value="1" checked><span>1</span></label>
+        <label><input type="radio" name="steps" value="2"><span>2</span></label>
+        <label><input type="radio" name="steps" value="3"><span>3</span></label>
+      </fieldset>
 
-    <p class="status" role="status"><i id="lamp"></i><span id="status">Sign in to play.</span></p>
+      <p class="status" role="status"><i id="lamp"></i><span id="status">Sign in to play.</span></p>
+    </div>
+
+    <button id="mini" class="mini-button" hidden>Open mini pad</button>
 
     <section class="ask" aria-label="Ask the helper cat">
       <button data-ask="!tip">!tip</button>
