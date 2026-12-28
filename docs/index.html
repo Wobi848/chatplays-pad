@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://id.twitch.tv https://api.twitch.tv">
+  <meta name="referrer" content="no-referrer">
+  <title>Chat plays Tuxemon: game pad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Chat plays!</h1>
+      <p>Press a button and it is written into the chat of <a href="https://www.twitch.tv/4wobi" target="_blank" rel="noopener">twitch.tv/4wobi</a> under your name.</p>
+    </header>
+
+    <section class="pad" aria-label="Game pad">
+      <div class="cross">
+        <button data-key="up" aria-label="Up"><img src="keys/up.svg" alt=""></button>
+        <button data-key="left" aria-label="Left"><img src="keys/left.svg" alt=""></button>
+        <button data-key="down" aria-label="Down"><img src="keys/down.svg" alt=""></button>
+        <button data-key="right" aria-label="Right"><img src="keys/right.svg" alt=""></button>
+      </div>
+      <div class="letters">
+        <button data-key="b" aria-label="B: back"><img src="keys/b.svg" alt=""></button>
+        <button data-key="a" aria-label="A: OK"><img src="keys/a.svg" alt=""></button>
+      </div>
+    </section>
+
+    <fieldset class="steps">
+      <legend>Steps</legend>
+      <label><input type="radio" name="steps" value="1" checked><span>1</span></label>
+      <label><input type="radio" name="steps" value="2"><span>2</span></label>
+      <label><input type="radio" name="steps" value="3"><span>3</span></label>
+    </fieldset>
+
+    <p class="status" role="status"><i id="lamp"></i><span id="status">Sign in to play.</span></p>
+
+    <section class="ask" aria-label="Ask the helper cat">
+      <button data-ask="!tip">!tip</button>
+      <button data-ask="!team">!team</button>
+      <button data-ask="!evo">!evo</button>
+      <button data-ask="!wild">!wild</button>
+      <button data-ask="!help">!help</button>
+    </section>
+
+    <button id="account" class="account">Sign in with Twitch</button>
+    <footer>Your sign-in stays in this browser. The page can only write chat messages, and only when you press a button. Arrow keys, A and B work too. Buttons by Kenney (CC0).</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
